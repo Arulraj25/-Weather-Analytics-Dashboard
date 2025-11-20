@@ -1,0 +1,22 @@
+# Python virtual environments
+backend/.venv/
+
+# Python cache folders
+backend/__pycache__/
+**/__pycache__/
+
+# Environment variable files
+.env
+backend/.env
+
+# Python compiled files
+*.pyc
+*.pyo
+*.pyd
+
+# Optional: VSCode settings
+.vscode/
+
+# Logs
+*.log
+

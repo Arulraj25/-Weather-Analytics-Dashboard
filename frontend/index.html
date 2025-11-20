@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Use CDN for Chart.js to avoid WebAssembly issues -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Alternative: Use Chart.js without WebAssembly -->
+    <script>
+        // Disable WebAssembly in Chart.js
+        window.Chart = {
+            ...window.Chart,
+            platform: {
+                ...window.Chart?.platform,
+                _descriptors: []
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- Rest of your HTML remains the same -->
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Weather Analytics Dashboard</h1>
+            <p>Real-time weather data with advanced analytics and charts</p>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name (e.g., London, Tokyo, New York)" autocomplete="off">
+                <button id="searchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button id="analyticsBtn" class="btn-secondary">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+            <div id="warningMessage" class="warning-message"></div>
+        </div>
+
+        <!-- Current Weather Card -->
+        <div id="weatherCard" class="weather-card hidden">
+            <div class="weather-header">
+                <h2 id="cityName"></h2>
+                <div class="temperature">
+                    <span id="tempValue"></span>
+                    <span class="unit">°C</span>
+                </div>
+            </div>
+            
+            <div class="weather-body">
+                <div class="weather-icon">
+                    <img id="weatherIcon" src="" alt="Weather Icon">
+                    <span id="weatherDesc" class="description"></span>
+                </div>
+                
+                <div class="weather-details-grid">
+                    <div class="detail-card">
+                        <i class="fas fa-temperature-low"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Feels Like</span>
+                            <span class="detail-value" id="feelsLike"></span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-tint"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Humidity</span>
+                            <span class="detail-value" id="humidity"></span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-wind"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Wind Speed</span>
+                            <span class="detail-value" id="windSpeed"></span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-gauge"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Pressure</span>
+                            <span class="detail-value" id="pressure"></span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-eye"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Visibility</span>
+                            <span class="detail-value" id="visibility"></span>
+                        </div>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-cloud"></i>
+                        <div class="detail-info">
+                            <span class="detail-label">Cloudiness</span>
+                            <span class="detail-value" id="cloudiness"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analyticsSection" class="analytics-section hidden">
+            <div class="section-header">
+                <h3><i class="fas fa-chart-line"></i> Weather Analytics</h3>
+                <div class="analytics-controls">
+                    <select id="timeRange">
+                        <option value="7">Last 7 Days</option>
+                        <option value="15">Last 15 Days</option>
+                        <option value="30">Last 30 Days</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h4>Temperature Trend</h4>
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h4>Humidity & Pressure</h4>
+                    <canvas id="humidityPressureChart"></canvas>
+                </div>
+                <div class="chart-container full-width">
+                    <h4>City Statistics</h4>
+                    <div class="stats-grid" id="statsGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Analytics Dashboard -->
+        <div id="globalAnalytics" class="global-analytics">
+            <div class="section-header">
+                <h3><i class="fas fa-globe"></i> Global Weather Analytics</h3>
+            </div>
+            <div class="dashboard-grid" id="dashboardGrid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Recent Searches -->
+        <div class="history-section">
+            <h3><i class="fas fa-history"></i> Recent Searches</h3>
+            <div id="searchHistory" class="history-list"></div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Loading weather data...</span>
+        </div>
+
+        <footer>
+            <p>Weather data provided by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a> | Enhanced Analytics Dashboard v2.0</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
